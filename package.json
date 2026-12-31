@@ -1,0 +1,8 @@
+{
+  "name": "low-flying",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

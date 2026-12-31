@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101e29">
+  <title>Low Flying | Alpine Flight Trials</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container"></div>
+  <div id="menu" class="overlay">
+    <main class="panel hero">
+      <div class="eyebrow"><span class="signal"></span> FLIGHT OPERATIONS / 01</div>
+      <h1>Low Flying<span class="title-dot">.</span></h1>
+      <p class="subtitle">Alpine Flight Trials</p>
+      <p class="intro">Thread the mountain valley, skim the lake and pass beneath five bridges to reach the finish gate.</p>
+      <div class="mission-strip"><span>COURSE 01</span><strong>Alpine Valley</strong><span>5 CHECKPOINTS</span></div>
+      <button id="start-btn" class="btn primary">Start flight <span aria-hidden="true">→</span></button>
+      <details class="controls-list">
+        <summary>Flight controls</summary>
+        <div><b>Mouse / arrows</b><span>Steer · center cursor to level</span></div>
+        <div><b>W / S</b><span>Throttle up / down</span></div>
+        <div><b>Shift / Space</b><span>Afterburner</span></div>
+        <div><b>P / Esc</b><span>Pause</span></div>
+        <div><b>R / &#92;</b><span>Restart from results or pause / debug</span></div>
+      </details>
+    </main>
+    <div class="menu-caption"><span class="signal"></span> LIVE SCENE <span class="caption-line"></span> ALPINE VALLEY</div>
+  </div>
+
+  <div id="hud">
+    <div class="hud-panel hud-top">
+      <div class="eyebrow"><span class="signal"></span> COURSE PROGRESS</div>
+      <div id="hud-checkpoint"></div>
+      <div id="hud-dots"></div>
+    </div>
+    <div class="hud-panel hud-left">
+      <div class="eyebrow">AIR SPEED</div>
+      <div id="hud-speed">0 km/h</div>
+      <div class="hud-row throttle-row"><span class="hud-label">THROTTLE</span><span id="hud-throttle-pct">0%</span></div>
+      <div class="bar"><div id="hud-throttle-fill"></div></div>
+      <div class="hud-row ab-row"><span id="hud-ab-state" class="ab-ready">READY</span><span id="hud-ab-timer"></span></div>
+      <div id="hud-stall" class="stall-row" style="display:none">STALL · SPEED LOW</div>
+    </div>
+    <div class="hud-panel hud-right">
+      <div class="eyebrow">FLIGHT TIME</div>
+      <div id="hud-time">0:00.0</div>
+      <div class="hud-row"><span class="hud-label">ALTITUDE</span><strong id="hud-altitude">—</strong></div>
+      <div class="hud-row"><span class="hud-label">NEXT GATE</span><strong id="hud-distance">—</strong></div>
+    </div>
+    <div class="reticle" aria-hidden="true"><span></span></div>
+    <div class="flight-hint">Mouse to steer · Center to level · P to pause</div>
+    <div id="hud-message" role="status"></div>
+  </div>
+
+  <div id="pause" class="overlay">
+    <div class="panel dialog">
+      <div class="eyebrow"><span class="signal"></span> FLIGHT STATUS</div>
+      <h1>Paused</h1>
+      <p class="subtitle">Your flight is on hold.</p>
+      <div class="actions"><button id="resume-btn" class="btn primary">Resume flight →</button>
+      <button id="pause-restart-btn" class="btn">Restart</button></div>
+    </div>
+  </div>
+  <div id="finish" class="overlay">
+    <div class="panel dialog">
+      <div class="eyebrow"><span class="signal"></span> COURSE COMPLETE</div>
+      <h1>Flight complete</h1>
+      <p id="finish-time" class="subtitle"></p>
+      <button id="finish-restart-btn" class="btn primary">Fly again →</button>
+    </div>
+  </div>
+  <div id="crash" class="overlay">
+    <div class="panel dialog">
+      <div class="eyebrow warning">FLIGHT ENDED</div>
+      <h1 id="crash-title">Crashed</h1>
+      <p id="crash-message" class="subtitle"></p>
+      <div class="actions"><button id="crash-restart-btn" class="btn primary">Restart flight →</button>
+      <button id="crash-menu-btn" class="btn">Main menu</button></div>
+    </div>
+  </div>
+  <div id="version-badge">V2.1 · Alpine</div>
+  <div id="debug-panel"></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

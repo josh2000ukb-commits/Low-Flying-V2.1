@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Low Flying — Aeroplane Flight Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Main menu -->
+  <div id="menu" class="overlay">
+    <div class="panel">
+      <h1>Low Flying</h1>
+      <p class="subtitle">A mountain-lake flight demonstration</p>
+      <div class="controls-list">
+        <div><b>Mouse</b> — steer the aircraft: up/down = pitch, right/left = bank &amp; turn (horizontal controls inverted)</div>
+        <div><b>W / S</b> — throttle up / down</div>
+        <div><b>Shift</b> or <b>Space</b> — afterburner (5s burst, then recharges)</div>
+        <div><b>P</b> or <b>Esc</b> — pause (releases the mouse) &nbsp;&nbsp; <b>R</b> — restart</div>
+        <div class="hint">Arrow keys / A-D also work as a keyboard fallback.</div>
+        <div class="hint"><b>\</b> (backslash) — toggle debug mode: green aircraft + live flight data.</div>
+      </div>
+      <p class="goal">Fly under all five bridges, then cross the FINISH line.<br>
+      Checkpoints only count when you pass <i>underneath</i> the bridge deck.<br>
+      Watch your airspeed — too slow and the wings stall; hit anything solid
+      and you crash. Touch the lake and you'll splash down.</p>
+      <button id="start-btn" class="btn primary">Start Flight</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-panel hud-left">
+      <div class="hud-row"><span id="hud-speed">0 km/h</span></div>
+      <div class="hud-row throttle-row">
+        <span class="hud-label">Throttle</span>
+        <div class="bar"><div id="hud-throttle-fill"></div></div>
+        <span id="hud-throttle-pct">0%</span>
+      </div>
+      <div class="hud-row ab-row">
+        <span id="hud-ab-state" class="ab-ready">READY</span>
+        <span id="hud-ab-timer"></span>
+      </div>
+      <div class="hud-row stall-row" id="hud-stall" style="display:none">STALL — speed too low!</div>
+    </div>
+    <div class="hud-panel hud-top">
+      <div id="hud-checkpoint"></div>
+      <div id="hud-dots"></div>
+    </div>
+    <div class="hud-panel hud-right">
+      <div class="hud-row"><span class="hud-label">Flight time</span> <span id="hud-time">0:00.0</span></div>
+    </div>
+    <div id="hud-message"></div>
+  </div>
+
+  <!-- Pause menu -->
+  <div id="pause" class="overlay">
+    <div class="panel">
+      <h1>Paused</h1>
+      <button id="resume-btn" class="btn primary">Resume</button>
+      <button id="pause-restart-btn" class="btn">Restart</button>
+    </div>
+  </div>
+
+  <!-- Finish screen -->
+  <div id="finish" class="overlay">
+    <div class="panel">
+      <h1>Course Complete!</h1>
+      <p id="finish-time" class="subtitle"></p>
+      <button id="finish-restart-btn" class="btn primary">Fly Again</button>
+    </div>
+  </div>
+
+  <!-- Crash screen -->
+  <div id="crash" class="overlay">
+    <div class="panel">
+      <h1 id="crash-title">Crashed!</h1>
+      <p id="crash-message" class="subtitle"></p>
+      <button id="crash-restart-btn" class="btn primary">Restart</button>
+      <button id="crash-menu-btn" class="btn">Main Menu</button>
+    </div>
+  </div>
+
+  <!-- Version badge (bottom-left) -->
+  <div id="version-badge">V1.0</div>
+
+  <!-- Debug panel (toggled with \ ; hidden by default) -->
+  <div id="debug-panel"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
